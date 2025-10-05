@@ -1,0 +1,116 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<style>
+    .user-info {
+        font-weight: 800;
+        font-size: 1.50rem;
+        background: linear-gradient(90deg, #ff6a00, #ee0979, #00c6ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+        margin-right: 1rem;
+        transition: transform 0.3s, text-shadow 0.3s;
+    }
+
+        .user-info:hover {
+            transform: scale(1.08);
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.35);
+        }
+
+    .auth-btn {
+        font-weight: 600;
+        padding: 0.6rem 1.4rem;
+        border-radius: 12px;
+        margin-left: 0.5rem;
+        transition: all 0.3s ease;
+        color: #fff !important;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid transparent;
+        font-size: 0.95rem;
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, #0d6efd, #6610f2);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
+        .btn-login:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, #6610f2, #0d6efd);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+        }
+
+    .btn-register {
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
+        .btn-register:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, #ff4b2b, #ff416c);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+        }
+
+    .btn-logout {
+        background-color: #ff4d4d;
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        font-size: 0.85rem;
+        padding: 0.35rem 0.9rem;
+    }
+
+        .btn-logout:hover {
+            background-color: #ff4d4d;
+            border: 2px solid #000;
+            transform: translateY(0) scale(1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+    .auth-btn i {
+        margin-right: 0.5rem;
+    }
+</style>
+
+<ul class="navbar-nav d-flex align-items-center">
+    @* ===== If user is signed in (authenticated) ===== *@
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <!-- Display greeting with username -->
+        <li class="nav-item">
+            <span class="user-info">Hello, @User.Identity?.Name!</span>
+        </li>
+
+        <!-- Logout button (submits logout form) -->
+        <li class="nav-item">
+            <form method="post" asp-area="Identity" asp-page="/Account/Logout" class="d-inline">
+                <button type="submit" class="auth-btn btn-logout">
+                    <i class="bi bi-box-arrow-right"></i>Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        @* ===== If user is not signed in (guest) ===== *@
+
+        <!-- Register link -->
+        <li class="nav-item">
+            <a class="auth-btn btn-register" asp-area="Identity" asp-page="/Account/Register">
+                <i class="bi bi-person-plus-fill"></i>Register
+            </a>
+        </li>
+
+        <!-- Login link -->
+        <li class="nav-item">
+            <a class="auth-btn btn-login" asp-area="Identity" asp-page="/Account/Login">
+                <i class="bi bi-box-arrow-in-right"></i>Login
+            </a>
+        </li>
+    }
+</ul>
+

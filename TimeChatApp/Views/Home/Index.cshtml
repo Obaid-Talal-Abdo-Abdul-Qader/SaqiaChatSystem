@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<!-- ================== Welcome Page ================== -->
+<div class="welcome-page d-flex justify-content-center align-items-center">
+
+    <!-- Welcome Box Centered on the Page -->
+    <div class="welcome-box text-center">
+
+        <!-- Title -->
+        <h1 class="welcome-title mb-4">Welcome to Chat App</h1>
+
+        <!-- Button to Enter Chat Page -->
+        <a href="/Chat/Index" class="btn btn-lg btn-primary btn-glow">
+            <i class="bi bi-chat-dots-fill me-2"></i>Enter Chat
+        </a>
+    </div>
+</div>
+
+
+<style>
+    .welcome-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #f0f8ff, #d0e7ff);
+        height: 80vh;
+    }
+
+    .welcome-box {
+        background: linear-gradient(135deg, #ffffff, #00f2fe);
+        border-radius: 25px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+        .welcome-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+        }
+
+    .welcome-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        text-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+        background: linear-gradient(90deg, #ff7e5f, #feb47b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 2rem;
+        transition: transform 0.3s ease;
+    }
+
+        .welcome-title:hover {
+            transform: scale(1.05);
+        }
+
+    .btn-glow {
+        background: linear-gradient(135deg, #0d6efd, #6610f2);
+        color: #fff;
+        font-weight: 600;
+        padding: 0.75rem 1.4rem;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        transition: all 0.3s ease;
+    }
+
+        .btn-glow:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(135deg, #6610f2, #0d6efd);
+        }
+
+        .btn-glow i {
+            font-size: 1.2rem;
+        }
+
+    .text-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

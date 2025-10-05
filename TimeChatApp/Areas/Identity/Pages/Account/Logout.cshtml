@@ -1,0 +1,99 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<!-- ================== Logout Page ================== -->
+<div class="logout-page d-flex justify-content-center align-items-center vh-100">
+    <div class="logout-box text-center">
+        <!-- ================== Page Title ================== -->
+        <h1 class="logout-title mb-4">@ViewData["Title"]</h1>
+
+        <!-- ================== Conditional Logout Form ================== -->
+        <!-- Checks if the user is authenticated -->
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <!-- Form to log out the user -->
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                <button type="submit" class="btn btn-glow">
+                    <i class="bi bi-box-arrow-right me-2"></i>Click here to Logout
+                </button>
+            </form>
+        }
+        else
+        {
+            <!-- Message displayed if user is already logged out -->
+            <p class="logout-success">You have successfully logged out of the application.</p>
+            <a href="/" class="btn btn-glow mt-3">
+                <i class="bi bi-house-door-fill me-2"></i>Go to Home
+            </a>
+        }
+    </div>
+</div>
+
+
+<style>
+    .logout-page {
+        background: linear-gradient(135deg, #ffffff, #00f2fe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .logout-box {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        padding: 3rem 2rem;
+        border-radius: 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .logout-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+        }
+
+    .logout-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #ff7e5f, #feb47b, #86a8e7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 2rem;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.25);
+        transition: transform 0.3s ease;
+    }
+
+        .logout-title:hover {
+            transform: scale(1.05);
+        }
+
+    .btn-glow {
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        color: #fff;
+        font-weight: 600;
+        padding: 0.85rem 1.5rem;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(135deg, #ff4b2b, #ff416c);
+        }
+
+    .logout-success {
+        font-weight: 700;
+        font-size: 1.2rem;
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+</style>
